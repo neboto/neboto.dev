@@ -23,7 +23,7 @@ remember the key.
 | <kbd>`</kbd> | Jump list (navigation history) |
 | <kbd>B</kbd> / <kbd>'</kbd> | Bookmark this location / open bookmarks |
 | <kbd>M</kbd> | Message history (past errors and toasts) |
-| <kbd>i</kbd> | Info card about this tab: what the service is, what neboto flags there, and links to the AWS docs. Five tabs have one so far |
+| <kbd>i</kbd> | Info card about this tab: what the service is, what neboto flags there, and links to the AWS docs. Every service has one |
 | <kbd>&#124;</kbd> | Split out: open this exact place in a second neboto beside this one (see [Split out](#split-out)) |
 | <kbd>&#92;</kbd> | Flat detail view: every section in one scroll |
 | <kbd>:</kbd> | Command picker: type what you want (`network`, `metrics`) and <kbd>Enter</kbd> runs its key. What works on the selection is listed first |

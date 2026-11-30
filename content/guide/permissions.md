@@ -16,7 +16,7 @@ against a read-only vocabulary, so a write call cannot slip in unnoticed.
 
 `@audit` makes no calls of its own until you press <kbd>r</kbd>: in the TUI
 it reads only what other services have already loaded. <kbd>r</kbd> (and
-`neboto audit`) runs the EC2, RDS, S3, EKS, IAM and KMS list calls, then a
+`neboto audit`) runs the EC2, RDS, S3, EKS, IAM, KMS and API Portal list calls, then a
 few account-setting reads (S3 Block Public Access, EBS default encryption,
 CloudTrail, Config, GuardDuty, Access Analyzer, Organizations) and capped
 per-resource reads (KMS rotation, IAM users' keys and MFA, snapshot

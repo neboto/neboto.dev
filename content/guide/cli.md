@@ -110,7 +110,7 @@ that's the id), then exact name.
 
 ## `audit`: security findings
 
-`audit` loads EC2, RDS, S3, EKS, IAM and KMS, reads the account settings and
+`audit` loads EC2, RDS, S3, EKS, IAM, KMS and API Portal, reads the account settings and
 per-resource settings the lists don't carry, runs the same checks as the
 TUI's [`@audit`](@/guide/search.md#audit), and prints the findings. Each
 resource finding names its `service` and `resource_id`, so `neboto get` on
