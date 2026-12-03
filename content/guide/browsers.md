@@ -28,7 +28,7 @@ up a level, and <kbd>/</kbd> filters the current listing as you type.
 | <kbd>i</kbd> | Object metadata panel: size, type, storage class, encryption and KMS key, ETag, user metadata. <kbd>Tab</kbd> focuses it, <kbd>y</kbd> copies a value, <kbd>Y</kbd> copies all |
 | <kbd>v</kbd> | View the object as text (the head of a large file) |
 | <kbd>e</kbd> | Open the object in `$EDITOR` (up to 1 MiB) |
-| <kbd>d</kbd> | Download the object into the working directory |
+| <kbd>d</kbd> | Download the object into [`download_dir`](@/guide/configuration.md), or the working directory when that's unset |
 | <kbd>p</kbd> | Copy a presigned GET URL, valid for one hour |
 | <kbd>y</kbd> | Copy the `s3://` URI |
 | <kbd>B</kbd> | Bookmark this object; restoring it reopens the browser at the same key |

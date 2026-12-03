@@ -25,6 +25,7 @@ remember the key.
 | <kbd>M</kbd> | Message history (past errors and toasts) |
 | <kbd>i</kbd> | Info card about this tab: what the service is, what neboto flags there, and links to the AWS docs. Five tabs have one so far |
 | <kbd>&#124;</kbd> | Split out: open this exact place in a second neboto beside this one (see [Split out](#split-out)) |
+| <kbd>Ctrl-Y</kbd> | Copy a `neboto open` link to where you are: the resource, the section, or the charts |
 | <kbd>&#92;</kbd> | Flat detail view: every section in one scroll |
 | <kbd>:</kbd> | Command picker: type what you want (`network`, `metrics`) and <kbd>Enter</kbd> runs its key. What works on the selection is listed first |
 | <kbd>Ctrl-L</kbd> | Repaint the screen |
@@ -49,6 +50,7 @@ remember the key.
 | <kbd>y</kbd> | Copy the id or ARN, or the selection as a Markdown table |
 | <kbd>C</kbd> | Copy an AWS CLI command: the read command, plus start/stop, scale, force-deploy and connect commands where they apply (copied, never run; see [What's new](@/guide/whats-new.md)) |
 | <kbd>X</kbd> / <kbd>Ctrl-X</kbd> | Export the resource (deep) / the list |
+| <kbd>d</kbd> | On a Lambda function or layer (from either pane): download a version, then extract it, open it in `$EDITOR`, or keep the `.zip` |
 
 ## Detail pane
 
