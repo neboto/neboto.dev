@@ -9,6 +9,96 @@ and binaries are on the
 [releases page](https://github.com/neboto/neboto-tui/releases). The
 installer always fetches the latest release, so re-running it upgrades you.
 
+## v0.16.0
+
+This release adds CloudWatch Synthetics, downloads Lambda code and layers,
+and gives the log tail a cursor.
+
+### CloudWatch Synthetics
+
+`@synthetics` (or `@syn`, `@canary`) lists your canaries. A running canary
+whose last run failed lists as **failing**, in red; a stopped canary's old
+failure doesn't. Each canary has four sections:
+
+- **Overview:** status, schedule, runtime, its Lambda function, the last
+  run, the pass rate and the newest eight runs.
+- **Runs:** the newest 100 runs, fetched when you open the canary.
+- **Configuration:** schedule, run settings, code, artifacts, network and
+  timeline. <kbd>Enter</kbd> follows the Lambda function, execution role,
+  VPC, subnets and security groups.
+- **Tags.**
+
+<kbd>m</kbd> charts success rate, duration and response codes.
+<kbd>t</kbd> tails the canary's Lambda logs. neboto never reads a canary's
+script, its environment variables (they can hold secrets) or its S3 run
+artifacts.
+
+### Download Lambda code (<kbd>d</kbd>)
+
+<kbd>d</kbd> on a function, from either pane, opens a download menu.
+<kbd>←</kbd> / <kbd>→</kbd> pick what to download: `$LATEST`, an alias or a
+published version. Then pick what to do with it:
+
+- **Extract:** unzip it and copy the folder's path.
+- **Extract with layers:** the same, with each of the function's layers
+  unzipped beside it.
+- **Extract and open:** unzip it and open the handler file in `$EDITOR`.
+- **Save .zip:** keep the package as downloaded.
+
+<kbd>d</kbd> on a layer (the **Layers** tab) does the same for one of its
+versions, newest first.
+
+Downloads go under `~/.cache/neboto`, one folder per account, region and
+function, and never overwrite an earlier one. A `latest` link points at
+the newest. Set [`download_dir`](@/guide/configuration.md) to keep them
+somewhere else; invoice PDFs and S3 objects use it too.
+
+### Log tail
+
+The log tail (<kbd>t</kbd>) and log search (<kbd>f</kbd>) now have a
+cursor, one log event at a time: a stack trace or pretty-printed JSON
+moves as one.
+
+- **Pausing:** while live, the cursor sits on the newest event. <kbd>k</kbd>
+  or a click pauses where you are, and the header counts what arrives
+  meanwhile (`▼ +12 new`). <kbd>G</kbd> or <kbd>f</kbd> goes live again.
+- **<kbd>Enter</kbd> opens the event in full,** with JSON laid out over
+  lines, including after a Lambda-style `<time> <request id> INFO {…}`
+  prefix.
+- **Copying:** <kbd>y</kbd> copies the event under the cursor, and
+  <kbd>V</kbd> marks a range to copy (<kbd>g</kbd> <kbd>V</kbd>
+  <kbd>G</kbd> marks everything). <kbd>Y</kbd> copies the whole buffer,
+  which <kbd>y</kbd> used to do. In log search, <kbd>r</kbd> re-runs the
+  search; <kbd>Enter</kbd> now opens an event.
+- **Errors and warnings are coloured,** from a JSON `level` or `severity`
+  field, a logfmt `level=`, or an upper-case `ERROR` / `WARN`.
+- **The <kbd>/</kbd> filter marks each match** in the line. <kbd>/</kbd>
+  again refines it, and <kbd>Esc</kbd> clears it before it closes the pane.
+- **Times carry the date** when the logs span more than one day, as a
+  search over three days can.
+- **Paging** moves by the pane's real height.
+
+### Smaller things
+
+- **Every service has an info card** (<kbd>i</kbd>).
+- **<kbd>Ctrl-Y</kbd> copies a `neboto open` link** to where you are: the
+  resource, the section, or the charts with their range and metric. Paste
+  it to a teammate, or into another terminal.
+- **Charts no longer trap you:** <kbd>Backspace</kbd> / <kbd>Ctrl-O</kbd>
+  go back, <kbd>Ctrl-F</kbd> forward, <kbd>`</kbd> opens the jump list,
+  <kbd>h</kbd> / <kbd>←</kbd> return to the list, and a click outside the
+  charts closes them and does what it would have done.
+- **RDS Proxy:** an **Endpoints** section shows each endpoint's role, VPC
+  (flagged when it's in another VPC), subnets and security groups, and the
+  network access lens (<kbd>N</kbd>) includes their groups. Proxies,
+  parameter groups, option groups and subnet groups show their tags.
+  <kbd>Enter</kbd> on a proxy ARN goes to the proxy.
+- **`@audit`** checks API Portal: public shadow APIs without a WAF, and
+  zombie APIs.
+- **Fixed:** closing the log tail, the timeline or another in-pane view
+  opened from the list no longer leaves a spinner in the Overview (Lambda's
+  Concurrency, for one).
+
 ## v0.15.0
 
 This release adds API Portal, moves every content browser to <kbd>o</kbd>

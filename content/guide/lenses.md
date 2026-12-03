@@ -10,8 +10,8 @@ modals. Each takes over the keymap while open; <kbd>Esc</kbd> closes it and
 
 | Key | View |
 |---|---|
-| <kbd>m</kbd> | CloudWatch charts: <kbd>1</kbd>–<kbd>5</kbd> or <kbd>[</kbd> / <kbd>]</kbd> change the range, <kbd>s</kbd> the statistic, <kbd>a</kbd> lists every metric, <kbd>c</kbd> toggles change markers, <kbd>W</kbd> opens them as the timeline, <kbd>w</kbd> refreshes them once a minute |
-| <kbd>t</kbd> | Live log tail: <kbd>[</kbd> / <kbd>]</kbd> widen the lookback, <kbd>s</kbd> flips to search, <kbd>w</kbd> wraps long lines |
+| <kbd>m</kbd> | CloudWatch charts: <kbd>1</kbd>–<kbd>5</kbd> or <kbd>[</kbd> / <kbd>]</kbd> change the range, <kbd>s</kbd> the statistic, <kbd>a</kbd> lists every metric, <kbd>c</kbd> toggles change markers, <kbd>W</kbd> opens them as the timeline, <kbd>w</kbd> refreshes them once a minute. History keys and <kbd>h</kbd> / <kbd>←</kbd> leave them |
+| <kbd>t</kbd> | Live log tail: <kbd>Enter</kbd> opens an event, <kbd>f</kbd> pauses, <kbd>[</kbd> / <kbd>]</kbd> widen the lookback, <kbd>s</kbd> flips to search, <kbd>w</kbd> wraps long lines |
 | <kbd>f</kbd> | Log search (server-side filter pattern) · CloudTrail event filter · ECS/execution status filter |
 | <kbd>W</kbd> | Change timeline: who changed this resource; <kbd>[</kbd> / <kbd>]</kbd> widen to 90 days, <kbd>a</kbd> includes reads |
 | <kbd>U</kbd> | Referenced by: which loaded resources mention this one |
@@ -90,7 +90,21 @@ RDS instance, an ECS task, a WAF web ACL, a CloudTrail trail, a Step
 Functions execution, a CodeBuild project. <kbd>f</kbd> on a log group runs a
 one-shot server-side search with a CloudWatch filter pattern over a chosen
 range; <kbd>s</kbd> flips a live tail into a search on the same group.
-<kbd>y</kbd> copies the buffer, <kbd>e</kbd> opens it in `$EDITOR`.
+
+The cursor is on one log event; a stack trace or pretty-printed JSON is
+one event. While live it sits on the newest; <kbd>k</kbd> or a click
+pauses, and <kbd>G</kbd> or <kbd>f</kbd> goes live again.
+<kbd>Enter</kbd> opens the event in full, with JSON laid out.
+<kbd>/</kbd> filters the buffer and marks each match. Errors and warnings
+are coloured.
+
+| Key | Action |
+|---|---|
+| <kbd>y</kbd> / <kbd>Y</kbd> | Copy the event (or the <kbd>V</kbd> range) / the whole buffer |
+| <kbd>V</kbd> | Mark a range of events; <kbd>g</kbd> <kbd>V</kbd> <kbd>G</kbd> marks everything |
+| <kbd>e</kbd> | Open the buffer in `$EDITOR` |
+| <kbd>r</kbd> | Re-run a search |
+| <kbd>Esc</kbd> | Clear the mark, then the filter, then close |
 
 ## Change timeline (<kbd>W</kbd>)
 
