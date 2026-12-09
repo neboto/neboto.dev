@@ -9,6 +9,49 @@ and binaries are on the
 [releases page](https://github.com/neboto/neboto-tui/releases). The
 installer always fetches the latest release, so re-running it upgrades you.
 
+## v0.16.1
+
+This release shows more of FSx and fixes where a new search lands.
+
+### FSx
+
+- **Endpoints:** the Overview and Network sections show what clients and
+  admins connect to: ONTAP's management and intercluster endpoints, a
+  Windows file system's remote admin endpoint and aliases, the Lustre mount
+  target and the OpenZFS endpoint IP. Endpoint values are searchable.
+- **Configuration** covers each file system type in full: HA pairs, SSD
+  IOPS, self-managed Active Directory, auditing and FSRM, Lustre metadata,
+  compression, root squash and logging, backups and the maintenance window.
+- **Updates in progress:** administrative actions still running show on the
+  Overview.
+- **Volumes** show more: ONTAP security style, tiering, SnapLock and
+  aggregates, and OpenZFS NFS exports and quotas.
+
+Three new sub-tabs sit beside file systems and volumes:
+
+- **SVMs** (<kbd>3</kbd>): ONTAP storage virtual machines. Each SVM shows
+  the NFS, SMB, iSCSI and management endpoints clients mount from, its
+  Active Directory join and its volumes. The service-account secret shows
+  only as its ARN; neboto never reads the secret.
+- **Snapshots** (<kbd>4</kbd>): OpenZFS snapshots. Each volume also has a
+  Snapshots section, newest first. ONTAP volumes say their snapshots stay
+  inside ONTAP.
+- **Data Repositories** (<kbd>5</kbd>): Lustre data repository
+  associations: the path, the S3 or NFS repository, automatic import and
+  export events, chunk size and subdirectories. A Lustre file system's
+  Overview previews them.
+
+`svm-`, `fsvol-`, `fsvolsnap-` and `dra-` ids jump to the resource from
+anywhere. `fs-` ids jump only from inside FSx, because EFS ids look the
+same.
+
+### Fixes
+
+- **Search:** a new search always lands on the top match. A query typed
+  and submitted with <kbd>Enter</kbd> straight away could keep the row you
+  were on, by then somewhere below the best match. Clearing the search,
+  reloading or new rows streaming in still keep the row you're on.
+
 ## v0.16.0
 
 This release adds CloudWatch Synthetics, downloads Lambda code and layers,
