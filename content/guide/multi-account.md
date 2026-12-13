@@ -9,7 +9,32 @@ weight = 60
 <kbd>P</kbd> switches AWS profile, read from `~/.aws/config` and
 `~/.aws/credentials`. Every client is rebuilt and every cache cleared, so
 the next load is against the new account. The active profile shows in the
-top bar.
+top bar. The region stays the same, unless the profile's own region is in
+another partition (below).
+
+## China regions
+
+`cn-north-1` and `cn-northwest-1` are in their own partition, `aws-cn`,
+and China credentials are refused anywhere else. So regions never cross a
+partition:
+
+- <kbd>P</kbd> or `-p` with a profile whose region is in China lands in
+  that region (`Switched to profile china, in cn-north-1 (aws-cn
+  partition)`), and switching back to a commercial profile lands in its
+  region. Within one partition, <kbd>P</kbd> keeps the current region.
+- <kbd>R</kbd> lists only the current partition's regions.
+- A `default_region` in the other partition is skipped at startup, with a
+  warning. `-r` still wins.
+
+Global services use their China home: Cost Explorer, Budgets, CloudFront
+and Health in `cn-northwest-1`, Trusted Advisor's checks in `cn-north-1`.
+Services China doesn't offer (Global Accelerator, Invoices, Bedrock,
+Bedrock AgentCore, Control Tower) say so without making a request.
+<kbd>o</kbd> opens `console.amazonaws.cn`, and <kbd>s</kbd> assumes the
+member role with China's `ReadOnlyAccess` session policy.
+
+GovCloud isn't supported yet: a GovCloud profile stays in the current
+region and says so.
 
 ## Assume into a member account
 

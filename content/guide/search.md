@@ -79,8 +79,11 @@ results, including grouped by service.
 until you press <kbd>r</kbd>. It flags security groups open to the world (graded by port), public or
 unencrypted RDS, unencrypted EBS, IMDSv1, public AMIs, S3 buckets without a
 full public access block, EKS endpoints open to `0.0.0.0/0`, root MFA and
-access keys, the password policy, public shadow APIs without a WAF and
-zombie APIs (API Portal), and Access Analyzer's public findings.
+access keys, the password policy, roles an OIDC provider can assume
+without limiting which identity (a GitHub Actions role that checks only
+the audience), RDS databases on paid Extended Support or close to it,
+public shadow APIs without a WAF and zombie APIs (API Portal), and Access
+Analyzer's public findings.
 
 Severity is the row's state, so <kbd>F</kbd> filters by it and <kbd>z</kbd>
 sorts by it. <kbd>Enter</kbd> opens the resource at the section that shows

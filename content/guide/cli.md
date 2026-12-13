@@ -174,9 +174,9 @@ go to stderr, so `| jq` keeps working.
 | `2` | A bad service, region or section, or a resource that isn't there or matches more than one. The message says what to pass instead |
 | `3` | `audit` only: it ran and found something at or above `--fail-on`. stdout still has the full result |
 
-`-p`, `-r`, `--endpoint-url` and `--demo` work on every subcommand. Unlike
-the TUI, an unknown profile or region is an error rather than a fallback, so
-a script never gets another account's answer. Secret values are never
+`-p`, `-r`, `--endpoint-url`, `--demo` and `--debug` work on every
+subcommand. Unlike the TUI, an unknown profile or region is an error rather
+than a fallback, so a script never gets another account's answer. Secret values are never
 fetched: the TUI's <kbd>x</kbd> / <kbd>Y</kbd> have no CLI equivalent.
 
 ## What scripts can rely on

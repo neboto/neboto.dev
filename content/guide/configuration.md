@@ -30,7 +30,7 @@ cost = 21600                  # per-service overrides, keyed by @prefix
 | Key | Meaning |
 |---|---|
 | `default_service` | Load this service on startup (omit for the welcome splash) |
-| `default_region`, `default_profile` | Where to start |
+| `default_region`, `default_profile` | Where to start. A `default_region` in another partition than your credentials (China vs commercial) is skipped with a warning |
 | `regions` | The regions you work in, e.g. `["ap-southeast-2", "us-east-1"]`. The <kbd>R</kbd> picker lists them first, with the current service's count in each, and `neboto ls --regions` lists across them. An unknown code warns at startup |
 | `pinned_services` | Service chips on the strip from startup, e.g. `["ec2", "ecs", "lambda"]`. Nothing loads until you open one; an unknown prefix warns and is skipped |
 | `show_banner` | ASCII banner on startup |
@@ -76,6 +76,20 @@ defaults to six hours because each request costs money.
 
 Point every client at a local emulator such as floci or LocalStack with
 `endpoint_url` in the config or the `AWS_ENDPOINT_URL` environment variable.
-neboto injects dummy credentials, forces path-style S3, and shows a
-`⚙ host:port` badge in the tab bar. The demo on the front page was recorded
-this way.
+neboto forces path-style S3 and shows a `⚙ host:port` badge in the tab bar.
+The demo on the front page was recorded this way.
+
+By default neboto signs emulator requests with dummy credentials, which
+floci and LocalStack accept. An emulator that checks signatures, such as
+the AWS Emulator, needs real keys, so neboto uses your configured
+credentials when you ask for them deliberately:
+
+- `AWS_ACCESS_KEY_ID` is set, or
+- `AWS_SHARED_CREDENTIALS_FILE` is set, or
+- you picked a profile with `-p` or <kbd>P</kbd>.
+
+A plain `AWS_PROFILE` doesn't count. It's usually your everyday profile,
+and following it would send those credentials to whatever endpoint is set.
+
+When requests fail, `--debug <FILE>` logs each one with the endpoint it
+went to and the region it was signed for.
