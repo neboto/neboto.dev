@@ -9,6 +9,234 @@ and binaries are on the
 [releases page](https://github.com/neboto/neboto-tui/releases). The
 installer always fetches the latest release, so re-running it upgrades you.
 
+## v0.17.0
+
+This release adds the AWS China regions, gives the log tail a find mode,
+fills in a lot of service detail, and adds `--debug` for bug reports. A few
+things behave differently: a paused log tail stays paused until
+<kbd>f</kbd> or <kbd>G</kbd>, a few section keys moved (see
+[Keys that moved](#keys-that-moved)), and with a China profile,
+<kbd>P</kbd> and `-p` can change the region you're in.
+
+### AWS China regions
+
+neboto now knows `cn-north-1` and `cn-northwest-1`, and the `aws-cn`
+partition they belong to. Before, a China profile signed its requests for a
+commercial region and every one failed with `InvalidToken`.
+
+- **Switching profile:** <kbd>P</kbd> or `-p` with a profile whose own
+  region is in China lands in that region: `Switched to profile china, in
+  cn-north-1 (aws-cn partition)`. Switching back works the same way. Within
+  one partition <kbd>P</kbd> keeps the current region, as before.
+- **<kbd>R</kbd>** lists only the current partition's regions.
+- **`default_region`** in the other partition is skipped at startup, with a
+  warning. `-r` still wins.
+- **Global services** use their China home: Cost Explorer, Budgets,
+  CloudFront and Health in `cn-northwest-1`, Trusted Advisor's checks in
+  `cn-north-1`. `@changes` reads IAM and Organizations events from their
+  China trails.
+- **Services China doesn't offer** say so, and neboto makes no request:
+  Global Accelerator, Invoices, Bedrock, Bedrock AgentCore and Control
+  Tower. `@code` skips CodeArtifact and lists the rest.
+- **<kbd>s</kbd> into a member account** assumes the `arn:aws-cn:` role,
+  scoped by China's `ReadOnlyAccess` session policy.
+- **<kbd>o</kbd>** opens `console.amazonaws.cn`.
+
+GovCloud isn't supported yet. A GovCloud region falls back as before (a
+profile switch keeps the current region), but neboto now says so. More in
+[Multi-account](@/guide/multi-account.md#china-regions).
+
+### Log tail and search: find mode
+
+<kbd>/</kbd> in the log tail (<kbd>t</kbd>) or log search (<kbd>f</kbd>)
+filters: lines that don't match are hidden. <kbd>Tab</kbd> in the
+<kbd>/</kbd> prompt switches to **find**, which keeps every event on screen
+and highlights the matches.
+
+- **<kbd>n</kbd> / <kbd>N</kbd>** step to the next or previous match,
+  wrapping. Stepping pauses a live tail, as <kbd>k</kbd> does.
+- **<kbd>Enter</kbd>** confirms the find and pauses on a match: the newest
+  one in a live tail, otherwise the next one from the cursor. With no
+  matches the tail stays live until one arrives.
+- **The header counts:** `find /timeout (match 3/17)`, `17 matches` with
+  the cursor off a match, or `0 matches`.
+- **The mode sticks** until the pane closes. <kbd>Esc</kbd> clears the find
+  first, then a <kbd>V</kbd> range, then the filter, then closes the pane.
+- **In log search,** <kbd>/</kbd> edits the server-side pattern, so
+  <kbd>Tab</kbd> there switches to find or filter over the results already
+  loaded.
+
+**Pausing works differently:**
+
+- **Only <kbd>f</kbd> or <kbd>G</kbd> go live.** <kbd>j</kbd> or paging
+  down onto the newest event used to resume the tail. Now it stays paused,
+  so you can read the last line without the view moving. The header says
+  `· f or G to follow`.
+- **A paused tail holds still.** With fewer events than the pane holds, new
+  lines used to appear in the empty space while the header said
+  **PAUSED**. Now they wait, the header counts them (`▼ +3 new`), and
+  <kbd>f</kbd> or <kbd>G</kbd> shows them. Until then, <kbd>Y</kbd> and
+  <kbd>e</kbd> leave the waiting lines out.
+- **With a filter on,** `+N new` counts only the events the filter would
+  show.
+
+### When logs last arrived, and where they go
+
+- **Last Event:** a log group's Overview, and a Lambda function's, say when
+  the last event arrived: `3 days ago · 2026-12-10 04:12`, or
+  `within the last hour`. A configured log group that has gone quiet is
+  often why "there are no logs". A function that has never run reads
+  `no events`.
+- **CloudFront:** a new **Logging** section shows legacy standard logging
+  (<kbd>Enter</kbd> on the destination goes to the bucket), standard
+  logging v2 deliveries (<kbd>Enter</kbd> on a log group goes to it)
+  and each behavior's real-time log config. With none of them it says
+  `no access logging`.
+- **Load balancers:** Key Settings shows the access log prefix, and ALB
+  connection logs and health check logs get rows of their own.
+
+### Security
+
+- **OIDC role trust:** a new High `@audit` finding flags roles an OIDC
+  provider can assume without limiting *which* identity, such as a GitHub
+  Actions role that checks only `aud` and so trusts every repository.
+  `repo:*` patterns count as open; `IfExists` and `ForAllValues:`
+  conditions don't count as restrictions. A role's **Trust Policy** section
+  summarises the provider, audience and subject conditions above the JSON,
+  with ⚠ and the reason, or ✓.
+- **RDS Extended Support:** RDS and Aurora instances and clusters on MySQL
+  or PostgreSQL show a **Support** row: `standard support until
+  2027-01-26`, or `⚠ Extended Support since 2026-08-05, until 2029-08-03`
+  when AWS is charging for it. `@audit` flags Medium when it's charged now,
+  and Low when standard support ends within 90 days. This needs
+  `rds:DescribeDBMajorEngineVersions`; without it the RDS list still loads,
+  with a partial-load warning and no Support row.
+- **S3 Files:** the **Policy** section says which network path the file
+  system policy allows, mount targets (port 2049) or S3 Files Endpoints
+  (port 443), and lists who may connect through endpoints. A file system
+  with no mount targets says it can be reached only through endpoints.
+
+### ElastiCache
+
+- **Serverless caches** are in the list, beside replication groups and
+  standalone clusters. Each has Overview (endpoints, a ⚠ when public, usage
+  limits, encryption, user group), Network, Snapshots and Tags.
+- **Six tabs:** Caches, **Backups** (node-based and serverless snapshots;
+  <kbd>Enter</kbd> goes to the cache), **Users** (users and user groups; a
+  user shows how many passwords it has, never the passwords, and warns on
+  no password or full access), **Subnet Groups**, **Parameter Groups**
+  (only parameters changed from the default) and **Global Datastores**.
+- **Cache panes** gain **Updates** (pending service updates) and **Events**
+  (the last 14 days).
+
+### RDS
+
+- **Zero-ETL integrations:** an Aurora or RDS cluster has an
+  **Integrations** section: each integration's status, target, data filter
+  and errors. <kbd>Enter</kbd> on the target goes to the Redshift cluster or
+  Serverless workgroup. Once loaded, the Overview counts them:
+  `2 (1 active)`.
+- **Global** (<kbd>8</kbd>): Aurora global databases, with each member
+  region, the writer first, and any failover in progress.
+- **Custom cluster endpoints** show in the cluster's Endpoints section,
+  with their members and exclusions.
+
+### More detail across services
+
+- **Lambda:** a new **Access** tab: function URLs (⚠ public when auth is
+  `NONE`), the resource policy (⚠ on `Principal *` with no condition), code
+  signing, runtime update mode and recursive-loop protection.
+- **EC2:** instances and EBS volumes show status checks and scheduled
+  events, and a volume shows a modification in progress.
+- **Auto Scaling:** a **Scaling** tab: scaling policies, scheduled actions,
+  instance refreshes and notifications.
+- **DynamoDB:** point-in-time recovery and its restorable window on the
+  Overview; a **Backups** tab with on-demand backups and global table
+  replicas.
+- **Elastic Beanstalk:** **Health** shows each instance's health and
+  causes, and pending managed actions.
+- **Cognito:** identity pools get a detail pane with their roles and role
+  mappings. User pools gain **Security** (MFA, threat protection) and
+  **Federation** (identity providers, resource servers and scopes).
+- **ECS:** a cluster shows its **Container Instances** (agent status, free
+  vs registered CPU and memory, agent-down first). A service shows its
+  **Deploy History**: rollbacks, circuit breaker and alarms.
+- **Redshift:** a cluster gains **Logging** (✗ when audit logging is off),
+  **Parameters** (non-default only), **Schedules**, **Limits** and
+  **Endpoints**.
+- **Access Analyzer:** unused-access findings: unused roles, access keys,
+  passwords and permissions, with recommendations.
+- **Inspector:** **Filters** (suppression rules) and **Members** tabs.
+- **VPC:** the VPN tab lists Client VPN endpoints, with ⚠ when logging is
+  off. Each has Authorization (⚠ on rules open to everyone), Routes,
+  Networks and Connections.
+- **Glue:** **Triggers** (<kbd>6</kbd>), **Workflows** (<kbd>7</kbd>),
+  **Connections** (<kbd>8</kbd>) and **DQ Rulesets** (<kbd>9</kbd>).
+  Connections drop passwords and credential-looking properties; a secret
+  shows as its ARN and is never read.
+- **Systems Manager:** fleet **Compliance**, association **Config**,
+  document **Versions** (sharing with `all` is flagged public) and a
+  maintenance window's **Upcoming** runs.
+- **CodeDeploy:** a deployment group's **Lifecycle** shows the newest
+  deployment's events per target, with error codes and the log tail, and
+  **Revisions** its bundles.
+- **Backup:** a **Restore/Copy** tab (<kbd>5</kbd>), a vault's **Access**
+  (policy and notifications), and a protected resource's recovery points.
+
+New sections are fetched when you open them, and a missing permission shows
+as a ⚠ row in that section only.
+[`PERMISSIONS.md`](https://github.com/neboto/neboto-tui/blob/main/PERMISSIONS.md)
+lists the new read actions.
+
+### Keys that moved
+
+- **`@elasticache`:** <kbd>2</kbd>–<kbd>6</kbd> now switch tabs.
+- **Redshift cluster pane:** Tags moves from <kbd>4</kbd> to <kbd>9</kbd>.
+- **RDS cluster pane:** Integrations is <kbd>7</kbd>, so Tags moves from
+  <kbd>7</kbd> to <kbd>8</kbd>.
+- **CloudFront distribution pane:** Logging is <kbd>6</kbd>, so
+  Invalidations, Tenants and Tags move from <kbd>6</kbd>–<kbd>8</kbd> to
+  <kbd>7</kbd>–<kbd>9</kbd>.
+
+Bookmarks restore by section name, so saved places still land in the right
+section.
+
+### Emulators and debugging
+
+- **`--debug <FILE>`** appends a line per AWS request to the file: the
+  operation, the URL, the region and service it was signed for, the status,
+  the AWS error code and message, timing and the request id. A wrong
+  endpoint or signing region is visible on the line. It never writes keys,
+  tokens, signatures, header values, query values or bodies, and the file is
+  created readable only by you. It still holds account ids and resource
+  names, so read it before you share it. It works on every subcommand too.
+
+  ```text
+  request  ListQueues  POST https://sqs.ap-southeast-2.amazonaws.com/  signed=ap-southeast-2/sqs  status=200  ms=61  request_id=…
+  ```
+
+- **Emulators that check signatures**, such as the AWS Emulator, now work.
+  With an endpoint set, neboto signs with your configured credentials when
+  `AWS_ACCESS_KEY_ID` or `AWS_SHARED_CREDENTIALS_FILE` is set, or when you
+  pick a profile with `-p` or <kbd>P</kbd>. Otherwise it signs with dummy
+  credentials, as floci and LocalStack expect. A plain `AWS_PROFILE`
+  doesn't count, so your everyday credentials aren't sent to the emulator
+  by accident. See [Local emulator](@/guide/configuration.md#local-emulator).
+
+### Fixes
+
+- **EKS Pod Identity:** the Access section shows the association's IAM
+  role. It used to show the add-on that owns the association, or nothing,
+  and <kbd>Enter</kbd> didn't reach IAM. A cross-account target role and
+  the owning add-on get rows of their own.
+- **Organizations:** account state is read from `State`, since AWS retired
+  `Status` in September 2026. A closed account shows `CLOSED` instead of
+  `SUSPENDED`.
+- **An empty region:** an empty `AWS_REGION` or `AWS_DEFAULT_REGION`, or
+  `region =` with no value, now means no region: neboto uses
+  `default_region`, or `us-east-1`. Before, without a `default_region`,
+  every request failed.
+
 ## v0.16.1
 
 This release shows more of FSx and fixes where a new search lands.

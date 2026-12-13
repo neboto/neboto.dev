@@ -93,18 +93,30 @@ range; <kbd>s</kbd> flips a live tail into a search on the same group.
 
 The cursor is on one log event; a stack trace or pretty-printed JSON is
 one event. While live it sits on the newest; <kbd>k</kbd> or a click
-pauses, and <kbd>G</kbd> or <kbd>f</kbd> goes live again.
-<kbd>Enter</kbd> opens the event in full, with JSON laid out.
-<kbd>/</kbd> filters the buffer and marks each match. Errors and warnings
-are coloured.
+pauses, and only <kbd>G</kbd> or <kbd>f</kbd> goes live again: moving down
+onto the newest event stays paused. A paused tail holds still. Lines that
+arrive meanwhile wait off screen, and the header counts them
+(`▼ +12 new`). <kbd>Enter</kbd> opens the event in full, with JSON laid
+out. Errors and warnings are coloured.
+
+<kbd>/</kbd> filters the buffer, hiding what doesn't match, and marks each
+match. <kbd>Tab</kbd> in the <kbd>/</kbd> prompt switches to **find**,
+which keeps every event on screen and highlights the matches;
+<kbd>n</kbd> / <kbd>N</kbd> step between them and the header counts
+`match 3/17`. <kbd>Enter</kbd> on a find pauses on a match. The mode sticks
+until the pane closes. In log search, <kbd>/</kbd> edits the server-side
+pattern, and <kbd>Tab</kbd> there switches to find or filter over the
+loaded results.
 
 | Key | Action |
 |---|---|
-| <kbd>y</kbd> / <kbd>Y</kbd> | Copy the event (or the <kbd>V</kbd> range) / the whole buffer |
+| <kbd>y</kbd> / <kbd>Y</kbd> | Copy the event (or the <kbd>V</kbd> range) / the whole buffer. While paused, lines that arrived after the pause are left out until <kbd>f</kbd> or <kbd>G</kbd> |
 | <kbd>V</kbd> | Mark a range of events; <kbd>g</kbd> <kbd>V</kbd> <kbd>G</kbd> marks everything |
-| <kbd>e</kbd> | Open the buffer in `$EDITOR` |
+| <kbd>e</kbd> | Open the buffer in `$EDITOR`. While paused, lines that arrived after the pause are left out |
+| <kbd>/</kbd>, then <kbd>Tab</kbd> | Filter, or find |
+| <kbd>n</kbd> / <kbd>N</kbd> | Next / previous find match, wrapping; pauses a live tail |
 | <kbd>r</kbd> | Re-run a search |
-| <kbd>Esc</kbd> | Clear the mark, then the filter, then close |
+| <kbd>Esc</kbd> | Clear the find, then the mark, then the filter, then close |
 
 ## Change timeline (<kbd>W</kbd>)
 
@@ -133,8 +145,10 @@ service like any other: one regional list, newest first, over a
 | **Deploys** | CloudFormation stack events, CodePipeline runs, CodeBuild builds, ECS deployments and service events |
 | **Scaling & RDS** | Auto Scaling activities and RDS events |
 
-IAM and Organizations are global, so CloudTrail records them only in
-us-east-1. `@changes` looks them up there whichever region you're in.
+IAM and Organizations are global, so CloudTrail records them in one home
+region: us-east-1, or in the China regions `cn-north-1` for IAM and
+`cn-northwest-1` for Organizations. `@changes` looks them up there
+whichever region you're in.
 AWS-service and session events are noise, so <kbd>a</kbd> hides them; IAM
 changes never are. CloudTrail's lookup is rate-limited and shared, so it reads the
 newest 500 write events at most, and the warning says how far back that

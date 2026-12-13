@@ -28,9 +28,11 @@ passphrase. neboto runs it before the TUI starts. When it runs again later
 (after <kbd>P</kbd>, or when the credentials expire), neboto steps aside
 until the prompt is answered, then redraws.
 
-The startup region comes from `AWS_DEFAULT_REGION` or the active profile.
-<kbd>R</kbd> switches region at runtime without a restart; <kbd>P</kbd>
-switches profile.
+The startup region comes from `AWS_DEFAULT_REGION` or the active profile;
+an empty value counts as none. <kbd>R</kbd> switches region at runtime
+without a restart; <kbd>P</kbd> switches profile. The China regions
+(`cn-north-1`, `cn-northwest-1`) work too; see
+[Multi-account](@/guide/multi-account.md#china-regions).
 
 With `regions` set in the [configuration](@/guide/configuration.md), opening
 <kbd>R</kbd> also lists the current service in each of those regions and
@@ -71,6 +73,7 @@ Every flag overrides the config file for that run only.
 | `--theme <THEME>` | Colour preset |
 | `--endpoint-url <URL>` | Point at a local emulator |
 | `--demo` | Browse a made-up account offline: no credentials, no network |
+| `--debug <FILE>` | Log each AWS request (operation, URL, signing region, status, error) to a file for a bug report. Never credentials or bodies, but read it for account ids and names before sharing |
 | `--banner` / `--no-banner` | Show or hide the ASCII banner |
 | `--session-launch <MODE>` | Where SSM / ECS Exec sessions open: `auto`, `window` or `inline` |
 | `--no-update-check` | Skip the daily check for a newer release |
