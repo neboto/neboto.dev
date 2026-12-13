@@ -112,7 +112,7 @@ loaded results.
 |---|---|
 | <kbd>y</kbd> / <kbd>Y</kbd> | Copy the event (or the <kbd>V</kbd> range) / the whole buffer. While paused, lines that arrived after the pause are left out until <kbd>f</kbd> or <kbd>G</kbd> |
 | <kbd>V</kbd> | Mark a range of events; <kbd>g</kbd> <kbd>V</kbd> <kbd>G</kbd> marks everything |
-| <kbd>e</kbd> | Open the buffer in `$EDITOR` |
+| <kbd>e</kbd> | Open the buffer in `$EDITOR`. While paused, lines that arrived after the pause are left out |
 | <kbd>/</kbd>, then <kbd>Tab</kbd> | Filter, or find |
 | <kbd>n</kbd> / <kbd>N</kbd> | Next / previous find match, wrapping; pauses a live tail |
 | <kbd>r</kbd> | Re-run a search |

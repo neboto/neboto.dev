@@ -176,8 +176,9 @@ go to stderr, so `| jq` keeps working.
 
 `-p`, `-r`, `--endpoint-url`, `--demo` and `--debug` work on every
 subcommand. Unlike the TUI, an unknown profile or region is an error rather
-than a fallback, so a script never gets another account's answer. Secret values are never
-fetched: the TUI's <kbd>x</kbd> / <kbd>Y</kbd> have no CLI equivalent.
+than a fallback, so a script never gets another account's answer. Secret
+values are never fetched: the TUI's <kbd>x</kbd> / <kbd>Y</kbd> have no CLI
+equivalent.
 
 ## What scripts can rely on
 

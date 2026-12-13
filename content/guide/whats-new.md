@@ -16,7 +16,7 @@ fills in a lot of service detail, and adds `--debug` for bug reports. A few
 things behave differently: a paused log tail stays paused until
 <kbd>f</kbd> or <kbd>G</kbd>, a few section keys moved (see
 [Keys that moved](#keys-that-moved)), and with a China profile,
-<kbd>P</kbd> and `default_region` can change the region you're in.
+<kbd>P</kbd> and `-p` can change the region you're in.
 
 ### AWS China regions
 
@@ -42,8 +42,8 @@ commercial region and every one failed with `InvalidToken`.
   scoped by China's `ReadOnlyAccess` session policy.
 - **<kbd>o</kbd>** opens `console.amazonaws.cn`.
 
-A region neboto doesn't know, such as GovCloud, falls back as before, but
-now says so instead of quietly showing `us-east-1`. More in
+GovCloud isn't supported yet. A GovCloud region falls back as before (a
+profile switch keeps the current region), but neboto now says so. More in
 [Multi-account](@/guide/multi-account.md#china-regions).
 
 ### Log tail and search: find mode
@@ -192,9 +192,11 @@ lists the new read actions.
 
 - **`@elasticache`:** <kbd>2</kbd>–<kbd>6</kbd> now switch tabs.
 - **Redshift cluster pane:** Tags moves from <kbd>4</kbd> to <kbd>9</kbd>.
-- **RDS cluster pane:** Tags moves one key later, after Integrations.
-- **CloudFront distribution pane:** Invalidations, Tenants and Tags each
-  move one key later, after Logging.
+- **RDS cluster pane:** Integrations is <kbd>7</kbd>, so Tags moves from
+  <kbd>7</kbd> to <kbd>8</kbd>.
+- **CloudFront distribution pane:** Logging is <kbd>6</kbd>, so
+  Invalidations, Tenants and Tags move from <kbd>6</kbd>–<kbd>8</kbd> to
+  <kbd>7</kbd>–<kbd>9</kbd>.
 
 Bookmarks restore by section name, so saved places still land in the right
 section.
