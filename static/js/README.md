@@ -16,3 +16,8 @@ search box (every page) and renders page-level results with a highlighted body s
 
 `lightbox.js` is ours as well: it lets the home page's hero demo and
 workflow clips open enlarged in a `<dialog>`, replayed from the start with controls and its caption.
+
+`theme.js` is ours: the light/dark switch in the top bar. The site is dark
+by default, whatever the system setting; choosing light is remembered in
+`localStorage`, and a small inline script in `base.html` applies it before
+first paint.
