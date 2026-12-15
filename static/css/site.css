@@ -1,6 +1,10 @@
 /* neboto.dev — palette is the app's catppuccin-mocha theme (src/ui/theme.rs)
    plus the brand orange from demo/brand/make.sh. */
-:root {
+/* Dark is the default and the app's own look. The terminal windows and the
+   lightbox keep the dark tokens in light mode too: the recordings are dark, so
+   their frames stay dark around them. */
+:root, .window, .lightbox {
+  color-scheme: dark;
   --base: #1e1e2e;       /* catppuccin-mocha base */
   --mantle: #181825;
   --crust: #11111b;
@@ -17,6 +21,38 @@
   --green: #a6e3a1;      /* success / focused border */
   --yellow: #f9e2af;     /* warning */
   --red: #f38ba8;        /* error */
+  --brand-fill: #ff9900; /* the primary button: the brand orange in both themes */
+  --brand-fill-hi: #fab387;
+  --on-brand: #11111b;
+  --shadow: rgba(0,0,0,.45);
+  --chip: var(--surface0);  /* inline code and keys */
+}
+/* Light: catppuccin-latte surfaces. Latte's accents are too faint for text on
+   a light page (its peach is 2.6:1), so the text colours are deepened to at
+   least 4.4:1 on --base; the brand orange stays as the button fill. */
+:root[data-theme="light"] {
+  color-scheme: light;
+  --base: #eff1f5;       /* catppuccin-latte base */
+  --mantle: #e6e9ef;
+  --crust: #dce0e8;
+  --surface0: #ccd0da;
+  --surface1: #bcc0cc;
+  --surface2: #acb0be;
+  --overlay0: #7c7f93;   /* latte overlay2: overlay0 is 2.3:1 */
+  --subtext0: #5c5f77;   /* latte subtext1 */
+  --text: #4c4f69;
+  --orange: #b45309;     /* the brand orange, deepened for text */
+  --peach: #b23a0a;
+  --blue: #175bd8;
+  --mauve: #8839ef;
+  --green: #2d7a1d;
+  --yellow: #a8650f;
+  --red: #d20f39;
+  --brand-fill-hi: #ffad33;
+  --shadow: rgba(76,79,105,.18);
+  --chip: #e4e7ee;        /* lighter than surface0, so the orange code reads at 4.5:1 */
+}
+:root {
   --mono: "JetBrains Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
   --measure: 72ch;
   --radius: 10px;
@@ -33,8 +69,8 @@ h2 { font-size: 1.4rem; }
 h3 { font-size: 1.1rem; color: var(--blue); }
 p, li { max-width: var(--measure); }
 code, kbd, pre { font-family: var(--mono); }
-code { background: var(--surface0); color: var(--peach); padding: .1em .35em; border-radius: 4px; font-size: .92em; }
-kbd { background: var(--surface0); color: var(--text); border: 1px solid var(--surface2); border-bottom-width: 2px; border-radius: 4px; padding: 0 .4em; font-size: .9em; }
+code { background: var(--chip); color: var(--peach); padding: .1em .35em; border-radius: 4px; font-size: .92em; }
+kbd { background: var(--chip); color: var(--text); border: 1px solid var(--surface2); border-bottom-width: 2px; border-radius: 4px; padding: 0 .4em; font-size: .9em; }
 pre { background: var(--mantle); border: 1px solid var(--surface0); border-radius: var(--radius); padding: 1rem 1.2rem; overflow-x: auto; line-height: 1.5; }
 pre code { background: none; color: var(--text); padding: 0; font-size: .95em; }
 table { border-collapse: collapse; width: 100%; max-width: 60rem; margin: 1rem 0 1.5rem; font-size: .95em; }
@@ -46,7 +82,7 @@ blockquote p { margin: .3rem 0; }
 hr { border: 0; border-top: 1px solid var(--surface0); margin: 2rem 0; }
 .dim { color: var(--overlay0); }
 .skip { position: absolute; left: -999px; }
-.skip:focus { left: 1rem; top: 1rem; background: var(--orange); color: var(--crust); padding: .5rem 1rem; z-index: 10; }
+.skip:focus { left: 1rem; top: 1rem; background: var(--brand-fill); color: var(--on-brand); padding: .5rem 1rem; z-index: 10; }
 
 /* ── header / footer ─────────────────────────────────────────────────── */
 .top { border-bottom: 1px solid var(--surface0); background: var(--mantle); position: sticky; top: 0; z-index: 5; }
@@ -82,12 +118,12 @@ hr { border: 0; border-top: 1px solid var(--surface0); margin: 2rem 0; }
 .hero-links { margin: 1.4rem 0 0; display: flex; flex-wrap: wrap; gap: .7rem; }
 .btn { display: inline-block; padding: .55rem 1rem; border-radius: 8px; border: 1px solid var(--surface2); color: var(--text); background: var(--surface0); font-weight: 600; text-decoration: none; }
 .btn:hover { border-color: var(--peach); color: var(--text); text-decoration: none; }
-.btn.primary { background: var(--orange); color: var(--crust); border-color: var(--orange); }
-.btn.primary:hover { background: var(--peach); border-color: var(--peach); }
+.btn.primary { background: var(--brand-fill); color: var(--on-brand); border-color: var(--brand-fill); }
+.btn.primary:hover { background: var(--brand-fill-hi); border-color: var(--brand-fill-hi); color: var(--on-brand); }
 .btn.ghost { background: transparent; }
 
 .demo { margin-top: 3.5rem !important; }
-.window { background: var(--crust); border: 1px solid var(--surface1); border-radius: var(--radius); overflow: hidden; box-shadow: 0 20px 60px rgba(0,0,0,.45); }
+.window { background: var(--crust); border: 1px solid var(--surface1); border-radius: var(--radius); overflow: hidden; box-shadow: 0 20px 60px var(--shadow); }
 .window-bar { height: 34px; background: var(--mantle); border-bottom: 1px solid var(--surface0); display: flex; align-items: center; gap: 8px; padding: 0 14px; }
 .window-bar span { width: 12px; height: 12px; border-radius: 50%; background: var(--surface2); }
 .window-bar span:nth-child(1) { background: var(--red); }
@@ -177,7 +213,7 @@ pre code .z-variable { color: var(--text); }
 .top-search input::placeholder { color: var(--overlay0); }
 .top-search input:focus { outline: none; border-color: var(--green); }
 .top-search input::-webkit-search-cancel-button { -webkit-appearance: none; }
-.search-results { position: absolute; top: calc(100% + .4rem); right: 0; width: 30rem; max-width: calc(100vw - 2.5rem); z-index: 6; list-style: none; margin: 0; padding: 0; border: 1px solid var(--surface1); border-radius: 6px; background: var(--mantle); max-height: 26rem; overflow-y: auto; box-shadow: 0 10px 30px rgba(0,0,0,.45); }
+.search-results { position: absolute; top: calc(100% + .4rem); right: 0; width: 30rem; max-width: calc(100vw - 2.5rem); z-index: 6; list-style: none; margin: 0; padding: 0; border: 1px solid var(--surface1); border-radius: 6px; background: var(--mantle); max-height: 26rem; overflow-y: auto; box-shadow: 0 10px 30px var(--shadow); }
 .search-results li + li { border-top: 1px solid var(--surface0); }
 .search-results a { display: block; padding: .5rem .7rem; border-left: 2px solid transparent; color: var(--subtext0); }
 .search-results a:hover, .search-results a.is-active { background: var(--surface0); color: var(--text); text-decoration: none; border-left-color: var(--orange); }
@@ -185,6 +221,13 @@ pre code .z-variable { color: var(--text); }
 .search-snip { display: block; font-size: .85em; line-height: 1.4; margin-top: .15rem; overflow-wrap: anywhere; }
 .search-snip mark { background: transparent; color: var(--peach); font-weight: 600; }
 .search-note { padding: .5rem .7rem; color: var(--overlay0); font-size: .9em; }
+
+/* Theme switch in the top bar: shows the theme it switches to. */
+.theme-toggle { flex: none; display: inline-flex; align-items: center; justify-content: center; width: 2rem; height: 2rem; padding: 0; background: none; color: var(--subtext0); border: 1px solid var(--surface1); border-radius: 6px; cursor: pointer; }
+.theme-toggle:hover, .theme-toggle:focus-visible { color: var(--orange); border-color: var(--orange); }
+.theme-toggle svg { width: 1rem; height: 1rem; }
+.theme-toggle .moon, :root[data-theme="light"] .theme-toggle .sun { display: none; }
+:root[data-theme="light"] .theme-toggle .moon { display: block; }
 
 @media (max-width: 52rem) {
   .docs-grid { grid-template-columns: minmax(0, 1fr); gap: 1.5rem; }   /* minmax: a long code line scrolls in its block instead of widening the page */
